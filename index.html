@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190d20">
+  <meta name="description" content="A little birthday universe made with love for a very special best friend.">
+  <title>For My Bestie — Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#home">♡ FOR MY Musu</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#memories">Memories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timeline">Our story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cake">Cake</a></li>
+          <li class="nav-item"><a class="nav-link" href="#wishes">Wishes</a></li>
+          <li class="nav-item"><button class="btn btn-sm btn-outline-light" id="musicToggle">♫ Music</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero d-flex align-items-center">
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+    <div class="container hero-inner text-center">
+      <div class="tiny-label"><span class="pulse-dot"></span> A LITTLE WEBSITE MADE WITH A LOT OF LOVE</div>
+      <div class="hero-flower" aria-hidden="true">🌷</div>
+      <p class="hero-pretitle">To my favourite human</p>
+      <h1>Happy Birthday,<br><span id="heroName" class="script-name">Bestie</span><span class="hero-heart">♡</span></h1>
+      <p class="hero-subtitle mx-auto">Some people make life more beautiful just by being in it. You're one of those people. Today, this little corner of the internet is all yours.</p>
+      <div class="hero-actions d-flex flex-wrap justify-content-center gap-3">
+        <a class="btn btn-rose btn-lg" href="#surprise">Unwrap your day <span>↗</span></a>
+        <button class="btn btn-glass btn-lg" id="fireworksButton">Light up the sky ✨</button>
+      </div>
+      <div class="scroll-cue">SCROLL DOWN, THERE'S LOVE EVERYWHERE <span>↓</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="countdown-section container">
+      <div class="glass-panel countdown-panel">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <p class="eyebrow">COUNTING THE MOMENTS</p>
+            <h2 class="section-title mb-2">Your special day</h2>
+            <p class="muted mb-0">Set the birthday date to start the countdown. If it's today, let the celebration begin!</p>
+          </div>
+          <div class="col-lg-7">
+            <label for="birthdayDate" class="form-label small muted">Birthday date</label>
+            <div class="date-row">
+              <input id="birthdayDate" type="date" class="form-control birthday-date">
+              <div class="countdown" id="countdown" aria-live="polite">
+                <div><strong id="days">—</strong><span>Days</span></div>
+                <div><strong id="hours">—</strong><span>Hours</span></div>
+                <div><strong id="minutes">—</strong><span>Mins</span></div>
+                <div><strong id="seconds">—</strong><span>Secs</span></div>
+              </div>
+            </div>
+            <p class="small muted mt-2 mb-0" id="countdownStatus">Choose a date to begin the countdown 💗</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" class="section-pad container">
+      <div class="section-heading text-center">
+        <p class="eyebrow">LITTLE MOMENTS, BIG FEELINGS</p>
+        <h2 class="section-title">A gallery of us <span>♡</span></h2>
+        <p class="muted">Every picture holds a story. Replace these placeholders with your favourite memories.</p>
+      </div>
+      <div class="row g-3" id="photoGrid">
+        <div class="col-6 col-lg-4"><button class="photo-tile" data-caption="The kind of laughter that makes your cheeks hurt." data-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85"><img src="assets/we2.jpeg" alt="Friends laughing together"><span>Our laughter</span></button></div>
+        <div class="col-6 col-lg-4"><button class="photo-tile" data-caption="Even the simplest adventures become special with you." data-src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85"><img src="assets/WhatsApp Image 2026-11-30 at 9.20.58 PM.jpeg" alt="A joyful celebration"><span>Little adventures</span></button></div>
+        <div class="col-6 col-lg-4"><button class="photo-tile" data-caption="A thousand memories, and still more to make." data-src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85"><img src="assets/WhatsApp Image 2026-11-30 at 9.20.59 PM.jpeg" alt="Friends enjoying time together"><span>Golden days</span></button></div>
+      </div>
+      <div class="text-center mt-4">
+        <label class="btn btn-outline-rose" for="photoUpload">＋ Add your photos</label>
+        <input id="photoUpload" type="file" accept="image/*" multiple hidden>
+        <p class="small muted mt-2">Uploaded photos are previewed in this browser only. Add permanent images to assets/photos for publishing.</p>
+      </div>
+    </section>
+
+    <section id="timeline" class="section-pad timeline-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">FROM THEN TO FOREVER</p>
+          <h2 class="section-title">Our little story <span>✧</span></h2>
+          <p class="muted">Edit these moments to match your real friendship journey.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-dot">♡</div><div class="timeline-card"><span class="timeline-date">THE BEGINNING</span><h3>When we first met</h3><p>Somehow, a simple hello became the beginning of something truly special.</p></div></article>
+          <article class="timeline-item"><div class="timeline-dot">✿</div><div class="timeline-card"><span class="timeline-date">THE FUNNY DAYS</span><h3>Our unforgettable laughs</h3><p>Inside jokes, silly conversations, and moments that still make us smile.</p></div></article>
+          <article class="timeline-item"><div class="timeline-dot">☾</div><div class="timeline-card"><span class="timeline-date">THE REAL ONES</span><h3>Being there for each other</h3><p>Not every day was perfect, but having a friend like you made a difference.</p></div></article>
+          <article class="timeline-item"><div class="timeline-dot">∞</div><div class="timeline-card"><span class="timeline-date">MORE TO COME</span><h3>Our next adventures</h3><p>More memories, more growth, more laughter — our story is still being written.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cake" class="section-pad container">
+      <div class="section-heading text-center">
+        <p class="eyebrow">MAKE A WISH</p>
+        <h2 class="section-title">A cake made just for you <span>🎂</span></h2>
+        <p class="muted">Tap the candles to blow them out, then make a wish.</p>
+      </div>
+      <div class="cake-stage">
+        <div class="cake-glow"></div>
+        <div class="cake-3d" id="cake3d" role="button" tabindex="0" aria-label="Blow out the birthday candles">
+          <div class="candle-row"><div class="candle"><i></i></div><div class="candle"><i></i></div><div class="candle"><i></i></div></div>
+          <div class="cake-top"></div><div class="cake-middle"></div><div class="cake-bottom"></div><div class="cake-plate"></div>
+        </div>
+        <p id="cakeMessage" class="cake-message">Close your eyes, make a wish, and tap the cake 💗</p>
+        <button id="relightCake" class="btn btn-glass btn-sm" hidden>Relight candles</button>
+      </div>
+    </section>
+
+    <section id="reasons" class="section-pad reasons-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">IN CASE YOU FORGET</p>
+          <h2 class="section-title">A few reasons you're loved</h2>
+          <p class="muted">Tap each little note to reveal it.</p>
+        </div>
+        <div class="row g-3" id="reasonGrid">
+          <div class="col-6 col-lg-3"><button class="reason-card" data-message="You make ordinary days feel like something worth remembering."><span>01</span><b>Your energy</b><small>Open note ↗</small></button></div>
+          <div class="col-6 col-lg-3"><button class="reason-card" data-message="You care in ways that make people feel seen and valued."><span>02</span><b>Your heart</b><small>Open note ↗</small></button></div>
+          <div class="col-6 col-lg-3"><button class="reason-card" data-message="You can turn a random moment into the best memory."><span>03</span><b>Your humour</b><small>Open note ↗</small></button></div>
+          <div class="col-6 col-lg-3"><button class="reason-card" data-message="There is no one else quite like you, and that's your magic."><span>04</span><b>Your uniqueness</b><small>Open note ↗</small></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter" class="section-pad container">
+      <div class="letter-card">
+        <div class="letter-stamp">💌</div>
+        <p class="eyebrow text-center">A LETTER FROM MY HEART</p>
+        <h2 class="section-title text-center">For you, always</h2>
+        <div class="letter-fold" id="birthdayLetter">
+          <p>Dear <span class="friend-name">Bestie</span>,</p>
+          <p>Happy birthday to one of the most special people in my life. I hope you know how much happiness, comfort, and laughter you bring just by being yourself.</p>
+          <p>Thank you for the conversations, the silly moments, the support, and all the memories that have become little treasures. I wish you a year full of peace, confidence, beautiful opportunities, and dreams coming true.</p>
+          <p>Whatever life brings, I hope you never stop believing in yourself. You deserve kindness, joy, and every beautiful thing waiting for you.</p>
+          <p class="letter-sign">With endless love,<br>Your best friend ♡</p>
+        </div>
+        <div class="text-center"><button id="letterToggle" class="btn btn-rose">Open your letter</button></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section-pad quiz-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">Musu CHECK</p><h2 class="section-title">How well do you know our friendship?</h2>
+          <p class="muted">A playful mini quiz. Edit the questions in script.js to make it personal.</p>
+        </div>
+        <div class="quiz-card mx-auto" id="quizCard">
+          <div class="quiz-progress"><span id="quizProgress"></span></div>
+          <p class="eyebrow" id="quizCounter">QUESTION 1</p>
+          <h3 id="quizQuestion">Loading question…</h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div class="quiz-footer"><span id="quizFeedback" aria-live="polite"></span><button class="btn btn-rose btn-sm" id="quizNext" disabled>Next →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surprise" class="section-pad container">
+      <div class="surprise-grid">
+        <div class="surprise-copy">
+          <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+          <h2 class="section-title">Every gift has a story. This one has a surprise.</h2>
+          <p class="muted">Choose a gift box and see what's waiting inside.</p>
+          <button id="resetGifts" class="btn btn-outline-rose btn-sm">Reset gifts</button>
+        </div>
+        <div class="gift-grid">
+          <button class="gift-box" data-gift="A lifetime supply of hugs, laughs, and random check-ins."><span>🎁</span><small>Gift one</small></button>
+          <button class="gift-box" data-gift="A wish for every dream you're brave enough to chase."><span>🎀</span><small>Gift two</small></button>
+          <button class="gift-box" data-gift="A promise of more memories and adventures together."><span>💝</span><small>Gift three</small></button>
+        </div>
+      </div>
+      <div class="gift-reveal" id="giftReveal" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="secret" class="section-pad secret-section">
+      <div class="container">
+        <div class="secret-card mx-auto">
+          <div class="secret-lock">🔐</div>
+          <p class="eyebrow">ONLY FOR YOU</p>
+          <h2 class="section-title">A secret is waiting</h2>
+          <p class="muted">Enter the special password to unlock a hidden message.</p>
+          <form id="secretForm" class="secret-form">
+            <input id="secretPassword" class="form-control" type="password" placeholder="Enter the secret password" autocomplete="off" required>
+            <button class="btn btn-rose" type="submit">Unlock ♡</button>
+          </form>
+          <p id="secretFeedback" class="small mt-3" aria-live="polite"></p>
+          <div id="secretMessage" class="secret-message" hidden>Surprise! No matter how busy life gets, you'll always have a special place in my heart. Thank you for being you. ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wishes" class="section-pad container">
+      <div class="section-heading text-center">
+        <p class="eyebrow">LEAVE A LITTLE LOVE</p><h2 class="section-title">Birthday wishes wall</h2>
+        <p class="muted">Write a wish and pin it to this page. Wishes stay in this browser using local storage.</p>
+      </div>
+      <form id="wishForm" class="wish-form mx-auto">
+        <input id="wishName" class="form-control" maxlength="30" placeholder="Your name" aria-label="Your name">
+        <textarea id="wishText" class="form-control" maxlength="180" rows="3" placeholder="Write a birthday wish…" required aria-label="Birthday wish"></textarea>
+        <button class="btn btn-rose" type="submit">Pin my wish ♡</button>
+      </form>
+      <div id="wishesWall" class="wishes-wall mt-4"></div>
+    </section>
+
+    <section id="ai-wishes" class="section-pad ai-section">
+      <div class="container text-center">
+        <p class="eyebrow">WORDS FOR YOUR DAY</p>
+        <h2 class="section-title">Birthday wish generator ✨</h2>
+        <p class="muted mx-auto" style="max-width:560px">Create a sweet, funny, or emotional birthday message you can copy and send.</p>
+        <div class="wish-generator mx-auto">
+          <select id="wishTone" class="form-select"><option value="sweet">Sweet & heartfelt</option><option value="funny">Funny & playful</option><option value="emotional">Deep & emotional</option><option value="short">Short & cute</option></select>
+          <button id="generateWish" class="btn btn-rose">Generate a wish</button>
+          <div id="generatedWish" class="generated-wish">Your birthday message will appear here.</div>
+          <button id="copyWish" class="btn btn-glass btn-sm" disabled>Copy message</button>
+          <p class="small muted mt-2 mb-0">This is a local template-based generator, not a connected AI service.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="card" class="section-pad container">
+      <div class="section-heading text-center">
+        <p class="eyebrow">A CARD YOU CAN KEEP</p><h2 class="section-title">Your interactive birthday card</h2>
+        <p class="muted">Tap the card to open it.</p>
+      </div>
+      <button class="birthday-card mx-auto" id="birthdayCard" aria-expanded="false">
+        <span class="card-cover"><span class="card-cover-flower">🌸</span><strong>For my<br>beautiful Musu</strong><small>Tap to open</small></span>
+        <span class="card-inside"><span class="inside-heart">♡</span><strong>May your year be as lovely as your heart.</strong><small>Happy Birthday!</small></span>
+      </button>
+    </section>
+
+    <section class="finale-section text-center">
+      <div class="container">
+        <div class="finale-sparkle">✧ ✦ ✧</div>
+        <h2>Here's to you, <span class="friend-name">Bestie</span>.</h2>
+        <p>To your dreams, your happiness, and all the beautiful chapters still ahead.</p>
+        <button class="btn btn-rose btn-lg" id="finalFireworks">One more celebration 🎆</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer text-center">Made with <span>♡</span> for <span class="friend-name">Bestie</span> · Keep this page close.</footer>
+
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content photo-modal">
+      <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      <img id="modalPhoto" src="" alt="Selected friendship memory"><p id="modalCaption" class="text-center mb-0"></p>
+    </div></div>
+  </div>
+
+  <audio id="birthdayAudio" loop preload="none"><source src="assets/birthday-song.mp3" type="audio/mpeg"></audio>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
